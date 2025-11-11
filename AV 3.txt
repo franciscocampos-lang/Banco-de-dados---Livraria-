@@ -1,0 +1,58 @@
+Banco de dados - Livraria 
+Nesse sistema de livraria, precisamos ter duas tabelas relacionais: livros e vendaa
+
+• ​Tabela: Livros
+
+Armazena o catálogo de produtos (livros) disponíveis.
+
+​Atributos:
+
+​id_livro (INT, Chave Primária, Auto-incremento): Identificador único do livro.
+
+​titulo (VARCHAR(255)): Título do livro.
+
+​autor (VARCHAR(150)): Nome do autor.
+
+​preco (DECIMAL(10, 2)): Preço do livro (ex: 49.90).
+
+​estoque (INT): Quantidade disponível.
+-=-=-=-=-=-=-=-=-=-=-
+​Tabela: Vendas
+
+​ Irá fazer o registro de cada transação de venda de um livro.
+
+​ Esta tabela se relaciona com Livros através de uma Chave Estrangeira (id_livro_fk).
+
+​Atributos:
+
+​id_venda (INT, Chave Primária, Auto-incremento): Identificador único da venda.
+
+​id_livro_fk (INT, Chave Estrangeira): Referencia o id_livro da tabela Livros.
+
+​quantidade (INT): Quantos exemplares daquele livro foram vendidos.
+
+​nome_cliente (VARCHAR(100)): Nome do cliente que realizou a compra.
+
+​data_venda (TIMESTAMP): Data e hora da venda (preenchimento automático).
+-=-=-=-=-=-=-=-=-=-=-
+Comando SQL
+​ Abaixo estão os comandos SQL para criar a estrutura
+
+CREATE TABLE Livros (
+    id_livro INT PRIMARY KEY AUTO_INCREMENT,
+    titulo VARCHAR(255) NOT NULL,
+    autor VARCHAR(150),
+    preco DECIMAL(10, 2) NOT NULL,
+    estoque INT DEFAULT 0
+);
+CREATE TABLE Vendas (
+    id_venda INT PRIMARY KEY AUTO_INCREMENT,
+    id_livro_fk INT,
+    quantidade INT NOT NULL,
+    nome_cliente VARCHAR(100),
+    data_venda TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (id_livro_fk) REFERENCES Livros(id_livro)
+);
+
+-=-=-=-=-=-=-=-=-=-=-
